@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nosso Amor ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    min-height:100vh;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* Corações */
+.heart{
+    position:fixed;
+    bottom:-50px;
+    animation:subir 8s linear infinite;
+    opacity:.8;
+    pointer-events:none;
+}
+
+@keyframes subir{
+    from{
+        transform:translateY(0);
+        opacity:.8;
+    }
+    to{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+
+/* Login */
+#login,#site{
+    width:100%;
+    max-width:1000px;
+    margin:auto;
+    padding:20px;
+    text-align:center;
+}
+
+.card{
+    margin-top:40px;
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(15px);
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 0 25px rgba(0,0,0,.2);
+}
+
+#site{
+    display:none;
+}
+
+h1{
+    margin-bottom:20px;
+}
+
+#senha{
+    width:240px;
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    text-align:center;
+    font-size:24px;
+    margin-top:15px;
+}
+
+.teclado{
+    display:grid;
+    grid-template-columns:repeat(3,80px);
+    gap:10px;
+    justify-content:center;
+    margin-top:20px;
+}
+
+.teclado button{
+    height:65px;
+    border:none;
+    border-radius:15px;
+    font-size:22px;
+    cursor:pointer;
+    font-weight:bold;
+    color:#ff4f81;
+}
+
+#erro{
+    margin-top:15px;
+    font-size:18px;
+    font-weight:bold;
+}
+
+/* Menu */
+.menu{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin:20px 0;
+}
+
+.menu button{
+    border:none;
+    padding:12px 18px;
+    border-radius:15px;
+    background:rgba(255,255,255,.2);
+    color:white;
+    cursor:pointer;
+}
+
+.section{
+    display:none;
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(15px);
+    padding:25px;
+    border-radius:20px;
+}
+
+.active{
+    display:block;
+}
+
+p{
+    line-height:1.8;
+}
+
+/* Rosa */
+.rose-area{
+    height:420px;
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+}
+
+.stem{
+    width:12px;
+    height:0;
+    background:green;
+    border-radius:10px;
+    animation:crescer 4s forwards;
+}
+
+.flower{
+    position:absolute;
+    opacity:0;
+    animation:mostrar 1s forwards 4s;
+}
+
+.petals{
+    position:relative;
+    width:120px;
+    height:120px;
+}
+
+.petal{
+    position:absolute;
+    width:60px;
+    height:60px;
+    background:#ff2d75;
+    border-radius:50%;
+}
+
+.p1{top:0;left:30px;}
+.p2{top:30px;left:0;}
+.p3{top:30px;right:0;}
+.p4{bottom:0;left:30px;}
+
+.center{
+    position:absolute;
+    width:45px;
+    height:45px;
+    background:gold;
+    border-radius:50%;
+    top:38px;
+    left:38px;
+}
+
+@keyframes crescer{
+    from{height:0;}
+    to{height:280px;}
+}
+
+@keyframes mostrar{
+    to{opacity:1;}
+}
+
+/* Contador */
+.contador{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    gap:15px;
+    margin-top:20px;
+}
+
+.box{
+    background:rgba(255,255,255,.2);
+    padding:20px;
+    border-radius:15px;
+}
+
+.box h2{
+    font-size:30px;
+}
+
+/* Música */
+iframe{
+    width:100%;
+    max-width:700px;
+    height:400px;
+    border:none;
+    border-radius:20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+<div class="card">
+
+<h1>❤️ Dia dos Namorados ❤️</h1>
+
+<p>Digite a senha para entrar</p>
+
+<input type="password" id="senha" readonly>
+
+<div class="teclado">
+<button onclick="addNum('1')">1</button>
+<button onclick="addNum('2')">2</button>
+<button onclick="addNum('3')">3</button>
+
+<button onclick="addNum('4')">4</button>
+<button onclick="addNum('5')">5</button>
+<button onclick="addNum('6')">6</button>
+
+<button onclick="addNum('7')">7</button>
+<button onclick="addNum('8')">8</button>
+<button onclick="addNum('9')">9</button>
+
+<button onclick="limpar()">⌫</button>
+<button onclick="addNum('0')">0</button>
+<button onclick="entrar()">❤️</button>
+</div>
+
+<p id="erro"></p>
+
+</div>
+</div>
+
+<!-- SITE -->
+<div id="site">
+
+<h1>❤️ Nosso Amor ❤️</h1>
+
+<div class="menu">
+<button onclick="mostrar('carta')">💌 Carta</button>
+<button onclick="mostrar('rosa')">🌹 Rosa</button>
+<button onclick="mostrar('tempo')">📅 Tempo Juntos</button>
+<button onclick="mostrar('musica')">🎵 Música</button>
+</div>
+
+<!-- Carta -->
+<div id="carta" class="section active">
+
+<h2>💌 Amor</h2><br>
+
+<p>
+Quiero que sepas lo especial que eres para mí.
+Desde que llegaste a mi vida, mis días se volvieron más felices,
+más ligeros y llenos de sentido.
+
+Tu sonrisa tiene el poder de mejorar cualquier momento,
+y tu cariño me hace sentir la persona más afortunada del mundo.
+
+Gracias por estar a mi lado, por apoyarme,
+entenderme y compartir tantos momentos increíbles conmigo.
+
+Admiro mucho a la mujer que eres y siento un enorme cariño
+por todo lo que hemos construido juntos.
+
+Te amo más de lo que las palabras pueden expresar,
+y espero seguir creando hermosas historias a tu lado. ❤️✨
+</p>
+
+</div>
+
+<!-- Rosa -->
+<div id="rosa" class="section">
+
+<h2>🌹 Uma Rosa Para Você 🌹</h2>
+
+<div class="rose-area">
+<div style="position:relative;">
+
+<div class="flower">
+<div class="petals">
+<div class="petal p1"></div>
+<div class="petal p2"></div>
+<div class="petal p3"></div>
+<div class="petal p4"></div>
+<div class="center"></div>
+</div>
+</div>
+
+<div class="stem"></div>
+
+</div>
+</div>
+
+</div>
+
+<!-- Tempo -->
+<div id="tempo" class="section">
+
+    <h2>📅 Tempo de Amor ❤️</h2>
+    
+    <div class="contador">
+    
+    <div class="box">
+    <h2>1</h2>
+    <p>Ano</p>
+    </div>
+    
+    <div class="box">
+    <h2>9</h2>
+    <p>Meses</p>
+    </div>
+    
+    <div class="box">
+    <h2>20</h2>
+    <p>Dias</p>
+    </div>
+    
+    </div>
+    
+    <br>
+    
+    <p>
+    ❤️ Desde 23/08/2024 até 12/06/2026 ❤️
+    </p>
+    
+</div>
+
+</div>
+
+<!-- Música -->
+<div id="musica" class="section">
+
+    <h2>🎵 Nossa Música 🎵</h2>
+    
+    <br>
+    
+    <p>
+    Clique no botão abaixo para ouvir nossa música:
+    </p>
+    
+    <br>
+    
+    <a href="https://youtu.be/kI6ywewtYkc?si=XCYIgAhobR7_8CtF"
+    target="_blank"
+    style="
+    background:#ff4f81;
+    padding:15px 25px;
+    border-radius:15px;
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    ">
+    🎵 Ouvir Música
+    </a>
+    
+    </div>
+
+</div>
+
+<script>
+
+function addNum(num){
+const campo=document.getElementById("senha");
+if(campo.value.length<6){
+campo.value+=num;
+}
+}
+
+function limpar(){
+const campo=document.getElementById("senha");
+campo.value=campo.value.slice(0,-1);
+}
+
+function entrar(){
+
+const senha=document.getElementById("senha").value;
+const erro=document.getElementById("erro");
+
+if(senha==="230824"){
+
+erro.style.color="#00ff66";
+erro.innerHTML="✅ Senha correta";
+
+setTimeout(()=>{
+document.getElementById("login").style.display="none";
+document.getElementById("site").style.display="block";
+},1000);
+
+}else{
+
+erro.style.color="red";
+erro.innerHTML="❌ Senha incorreta";
+
+}
+
+}
+
+function mostrar(id){
+
+document.querySelectorAll(".section").forEach(sec=>{
+sec.classList.remove("active");
+});
+
+document.getElementById(id).classList.add("active");
+
+}
+
+/* Corações */
+function criarCoracao(){
+
+const heart=document.createElement("div");
+
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"%";
+heart.style.fontSize=(20+Math.random()*30)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},8000);
+
+}
+
+setInterval(criarCoracao,500);
+
+</script>
+
+</body>
+</html>
